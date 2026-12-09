@@ -1,15 +1,12 @@
-# 🐦‍⬛ Huginn ᚺ
+# 🐦‍⬛ Huginn
 
-> *Every morning Odin sent his raven Huginn out over the world.
-> By evening it came back and told him only what mattered.* 🌅 ➜ 🌍 ➜ 🌙
-
-🐦‍⬛ **Huginn is a Claude Code skill for answers you understand on the first read.**
+**A Claude Code skill for answers you understand on the first read.**
 
 Not shorter for the sake of tokens: clearer for the sake of the reader. The answer comes first,
 under bold bullet titles, in plain words, in half a page at most. Whatever was left out stays one
 click away.
 
-## 🪶 Before and after
+## Before and after
 
 **Without Huginn**
 
@@ -28,7 +25,7 @@ click away.
 >
 > **More:** 1 · the 5 rows · 2 · how the IDs work
 
-## ⚔️ What it does
+## What it does
 
 - **Answer first:** then what it means for you, then the next step
 - **Bold bullet titles:** one idea per bullet, half a page at most
@@ -36,11 +33,11 @@ click away.
 - **Show more:** a "Want more?" button where the app supports one (Claude Code), numbered choices everywhere else, fold-outs in files
 - **Bad news first:** a broken build or data at risk is the first bullet, never buried
 
-## 🛡️ Prerequisites
+## Prerequisites
 
 - [Claude Code](https://claude.com/claude-code), which reads skills from `~/.claude/skills/` and rules from `~/.claude/rules/`
 
-## 🌳 How it works
+## How it works
 
 | File | Loads | Job |
 |------|-------|-----|
@@ -49,7 +46,7 @@ click away.
 
 The rule works on its own; the skill adds depth. No configuration.
 
-## 🪓 Install
+## Install
 
 ```bash
 git clone https://github.com/mirceastegarul-bit/huginn.git
@@ -61,11 +58,11 @@ cp huginn/rules/huginn.md ~/.claude/rules/     # always on, in every session
 The rule is what makes it always on: a skill on its own only loads when something triggers it.
 Re-run the copy after `git pull` to update.
 
-## 🤝 Contributing
+## Contributing
 
 Issues and pull requests are welcome. Keep every change to `rules/huginn.md` and the skill in
 the same pull request, so the two never drift apart.
 
-## 📜 License
+## License
 
 MIT, see [LICENSE](LICENSE).

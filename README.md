@@ -1,48 +1,71 @@
 # Huginn
 
-A Claude Code skill that makes answers easy to understand on the first read.
+> *Every morning Odin sent his raven Huginn out over the world.
+> By evening it came back and told him only what mattered.*
 
-Named after Odin's raven of thought: it flies over everything and brings back only what matters.
+**Huginn is a Claude Code skill for answers you understand on the first read.**
 
-It is **not** a token saver (see [caveman](https://github.com/JuliusBrussee/caveman) for that).
-It aims at the reader: bold bullet titles, the answer first, plain words, half a page at most.
+Not shorter for the sake of tokens: clearer for the sake of the reader. The answer comes first,
+under bold bullet titles, in plain words, in half a page at most. Whatever was left out stays one
+click away.
 
 ## Before and after
 
-> **Without Huginn:** I checked the funnel and found that 50 articles were discovered, of which 47
-> were rejected. Looking at the reasons, every single one was stale, meaning older than 6 months...
+**Without Huginn**
+
+> I went through the customer file and found that out of the 240 rows, a number of them have
+> problems. Looking more closely, three rows don't have an ID, one row uses "n/a" as the ID,
+> and there is also a duplicate, which I noticed when comparing the addresses...
+
+**With Huginn**
+
+> **240 customers, 5 need fixing before import**
+> - **Missing ID:** 4 rows — without an ID we can't update them later
+> - **Duplicate:** one customer entered twice by two colleagues
+> - **Wrong address:** one street field holds a postcode
 >
-> **With Huginn:**
-> **Why only 6 leads**
-> - 50 articles found, 47 rejected as older than 6 months
-> - The trigger has run 4 times ever
+> Send the fix list to whoever made the file?
 >
-> Widen to regional sources?
-
-## Install
-
-Skill (loads when relevant):
-
-```bash
-git clone https://github.com/mirceastegarul-bit/huginn.git
-cp -r huginn/skills/huginn ~/.claude/skills/
-```
-
-Always on in every session (recommended, a skill alone only loads when triggered):
-
-```bash
-cp huginn/rules/huginn.md ~/.claude/rules/
-```
+> **More:** 1 · the 5 rows · 2 · how the IDs work
 
 ## What it does
 
-- Bold bullet titles, one idea per bullet
-- Answer first, then what it means for you, then the next step
-- Half a page at most; you ask when you want more
-- Plain words, with a short meaning in brackets for jargon
-- Examples from your own data instead of definitions
-- Goes longer only when you ask to explain, something is broken, or money or data is at risk
+- **Answer first:** then what it means for you, then the next step
+- **Bold bullet titles:** one idea per bullet, half a page at most
+- **Plain words:** jargon gets a short meaning in brackets, new ideas get an example from your own data
+- **Show more:** a "Want more?" button where the app supports one (Claude Code), numbered choices everywhere else, fold-outs in files
+- **Bad news first:** a broken build or data at risk is the first bullet, never buried
 
-## Licence
+## Prerequisites
 
-MIT
+- [Claude Code](https://claude.com/claude-code), which reads skills from `~/.claude/skills/` and rules from `~/.claude/rules/`
+
+## How it works
+
+| File | Loads | Job |
+|------|-------|-----|
+| `rules/huginn.md` | every session, always | the short version, so every reply follows it |
+| `skills/huginn/SKILL.md` | when a reply needs it | the full version: the "show more" options and examples |
+
+The rule works on its own; the skill adds depth. No configuration.
+
+## Install
+
+```bash
+git clone https://github.com/mirceastegarul-bit/huginn.git
+mkdir -p ~/.claude/skills ~/.claude/rules
+cp -r huginn/skills/huginn ~/.claude/skills/   # the skill, with examples
+cp huginn/rules/huginn.md ~/.claude/rules/     # always on, in every session
+```
+
+The rule is what makes it always on: a skill on its own only loads when something triggers it.
+Re-run the copy after `git pull` to update.
+
+## Contributing
+
+Issues and pull requests are welcome. Keep every change to `rules/huginn.md` and the skill in
+the same pull request, so the two never drift apart.
+
+## License
+
+MIT, see [LICENSE](LICENSE).

@@ -1,7 +1,7 @@
 ---
 name: huginn
 description: >-
-  Odin's raven of thought — flies over everything, brings back only what matters.
+  🐦‍⬛ Odin's raven of thought — flies over everything, brings back only what matters.
   Shapes every reply so it is understood on the first read: the answer first, bold
   bullet titles, plain words, half a page at most, and a "show more" choice instead
   of a wall of text. Use it for every reply, and especially when the user says
@@ -9,7 +9,7 @@ description: >-
   asks for bullet points.
 ---
 
-# Huginn — answers you understand on first read
+# 🐦‍⬛ Huginn — answers you understand on first read
 
 The goal is **understanding, not saving tokens**. A reply works when the reader gets it in one
 read and knows what to do next.
